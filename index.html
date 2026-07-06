@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ريكفري بلس | Recovery Plus — خدمة سحب ونقل المركبات في الإمارات</title>
+<meta name="description" content="ريكفري بلس — منصة ذكية لخدمات سحب ونقل المركبات في الإمارات. استقبل الطلبات، تتبع المهام مباشرة على الخريطة، وحصّل أرباحك في محفظتك. حمّل التطبيق الآن من App Store و Google Play.">
+<meta property="og:title" content="ريكفري بلس | Recovery Plus">
+<meta property="og:description" content="منصة ذكية لخدمات سحب ونقل المركبات في الإمارات — طلبات فورية، تتبع مباشر، ومحفظة إلكترونية.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AE">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Recovery Plus — ريكفري بلس",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "TravelApplication",
+  "inLanguage": ["ar", "en"],
+  "installUrl": [
+    "https://apps.apple.com/ae/app/id6756879455",
+    "https://play.google.com/store/apps/details?id=com.moharamradwanuae.recoveryplus"
+  ],
+  "description": "منصة ذكية لخدمات سحب ونقل المركبات في الإمارات"
+}
+</script>
+<style>
+:root{
+  --bg:#0b0b0d;
+  --bg2:#101013;
+  --card:#141418;
+  --line:rgba(255,255,255,.08);
+  --red:#e23b3b;
+  --red-deep:#b02020;
+  --red-glow:rgba(226,59,59,.45);
+  --text:#f4f4f5;
+  --muted:#9b9ba3;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+::selection{background:var(--red);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin-inline:auto}
+
+/* ---------- Navbar ---------- */
+.nav{
+  position:fixed;inset-inline:0;top:0;z-index:100;
+  transition:background .35s,box-shadow .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(11,11,13,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom-color:var(--line);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 0;
+}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:900;font-size:1.15rem}
+.brand img{height:34px;width:auto;flex-shrink:0}
+.brand .b-red{color:var(--red)}
+.foot-logo img{height:96px}
+.nav-links{display:flex;align-items:center;gap:1.9rem;font-weight:600;font-size:.95rem}
+.nav-links a{color:var(--muted);transition:color .25s}
+.nav-links a:hover{color:#fff}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.72rem 1.6rem;border-radius:999px;font-weight:800;font-size:.95rem;
+  background:linear-gradient(135deg,var(--red),var(--red-deep));
+  color:#fff;border:none;cursor:pointer;
+  box-shadow:0 8px 28px -8px var(--red-glow);
+  transition:transform .25s,box-shadow .25s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px var(--red-glow)}
+.btn.ghost{
+  background:transparent;border:1.5px solid var(--line);box-shadow:none;color:var(--text);
+}
+.btn.ghost:hover{border-color:var(--red);color:#fff}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+.burger span{display:block;width:24px;height:2.5px;background:#fff;margin:5px 0;border-radius:3px;transition:.3s}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;
+  padding:8.5rem 0 5rem;
+  background:radial-gradient(1200px 600px at 70% -10%,rgba(226,59,59,.14),transparent 60%),var(--bg);
+  overflow:hidden;
+}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::after{
+  content:"";position:absolute;inset-inline:0;bottom:0;height:180px;
+  background:linear-gradient(to bottom,transparent,var(--bg));
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.35rem 1rem;border-radius:999px;
+  background:rgba(226,59,59,.12);border:1px solid rgba(226,59,59,.35);
+  color:#ff8f88;font-weight:700;font-size:.85rem;margin-bottom:1.4rem;
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero h1{
+  font-size:clamp(2.2rem,5vw,3.6rem);
+  font-weight:900;line-height:1.35;margin-bottom:1.2rem;
+}
+.hero h1 .grad{
+  background:linear-gradient(90deg,#ff6b61,var(--red) 55%,#ff9d94);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{color:var(--muted);font-size:1.13rem;max-width:34rem;margin-bottom:2.2rem}
+.store-badges{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2.4rem}
+.store-badge{
+  display:flex;align-items:center;gap:.7rem;
+  background:#000;border:1.5px solid #3a3a40;border-radius:14px;
+  padding:.55rem 1.25rem;min-width:180px;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.store-badge:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 12px 30px -10px var(--red-glow)}
+.store-badge svg{width:30px;height:30px;flex-shrink:0}
+.store-badge .txt{line-height:1.25;text-align:right}
+.store-badge .txt small{display:block;font-size:.68rem;color:#bbb;font-weight:600}
+.store-badge .txt strong{font-size:1.05rem;font-weight:800;color:#fff}
+.hero-points{display:flex;flex-wrap:wrap;gap:1.6rem;color:var(--muted);font-size:.92rem;font-weight:600}
+.hero-points span{display:flex;align-items:center;gap:.45rem}
+.hero-points svg{width:17px;height:17px;color:var(--red)}
+
+.hero-visual{position:relative;display:flex;justify-content:center;min-height:520px}
+.phone{
+  border-radius:34px;overflow:hidden;background:#000;
+  box-shadow:0 40px 90px -25px rgba(0,0,0,.85),0 0 70px -18px var(--red-glow);
+}
+.phone img{height:100%;width:100%;object-fit:cover}
+.phone.main{
+  position:relative;z-index:3;width:min(285px,62vw);
+  animation:floaty 7s ease-in-out infinite;
+}
+.phone.back{
+  position:absolute;z-index:2;width:min(240px,50vw);
+  inset-inline-start:0;top:9%;
+  transform:rotate(9deg) translateX(-8%);
+  opacity:.88;filter:brightness(.75);
+  animation:floaty 7s 1.2s ease-in-out infinite;
+}
+@keyframes floaty{50%{transform:translateY(-14px)}}
+.phone.back{animation-name:floaty2}
+@keyframes floaty2{50%{transform:rotate(9deg) translateX(-8%) translateY(-10px)}}
+.hero-glow{
+  position:absolute;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,59,59,.25),transparent 65%);
+  filter:blur(10px);z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);
+}
+
+/* ---------- Strip ---------- */
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.7rem 0}
+.strip-item{display:flex;align-items:center;justify-content:center;gap:.8rem;text-align:center}
+.strip-item svg{width:30px;height:30px;color:var(--red);flex-shrink:0}
+.strip-item b{display:block;font-size:1.15rem;font-weight:900;line-height:1.3}
+.strip-item small{color:var(--muted);font-size:.82rem;font-weight:600}
+
+/* ---------- Sections ---------- */
+section{padding:5.5rem 0}
+.sec-head{text-align:center;max-width:44rem;margin:0 auto 3.5rem}
+.sec-head .kicker{
+  color:var(--red);font-weight:800;font-size:.9rem;letter-spacing:.5px;
+  display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.7rem;
+}
+.kicker::before,.kicker::after{content:"";width:26px;height:2px;background:var(--red);border-radius:2px;opacity:.6}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;line-height:1.4;margin-bottom:.8rem}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.step{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:2.2rem 1.8rem 1.9rem;
+  transition:transform .3s,border-color .3s;
+}
+.step:hover{transform:translateY(-6px);border-color:rgba(226,59,59,.5)}
+.step .num{
+  position:absolute;top:-1.15rem;inset-inline-start:1.6rem;
+  width:2.3rem;height:2.3rem;border-radius:12px;
+  background:linear-gradient(135deg,var(--red),var(--red-deep));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1.05rem;box-shadow:0 8px 20px -6px var(--red-glow);
+}
+.step h3{font-size:1.2rem;font-weight:800;margin:.6rem 0 .5rem}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* ---------- Features ---------- */
+#features{background:var(--bg2);border-block:1px solid var(--line)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.9rem 1.7rem;transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.feature:hover{transform:translateY(-6px);border-color:rgba(226,59,59,.5);box-shadow:0 20px 45px -20px rgba(0,0,0,.7)}
+.feature .icon{
+  width:54px;height:54px;border-radius:16px;margin-bottom:1.1rem;
+  background:rgba(226,59,59,.12);border:1px solid rgba(226,59,59,.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.feature .icon svg{width:26px;height:26px;color:var(--red)}
+.feature h3{font-size:1.12rem;font-weight:800;margin-bottom:.4rem}
+.feature p{color:var(--muted);font-size:.93rem}
+
+/* ---------- Gallery ---------- */
+.gallery-wrap{position:relative}
+.gallery{
+  display:flex;gap:1.5rem;overflow-x:auto;padding:1.2rem .4rem 1.8rem;
+  scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;
+}
+.gallery::-webkit-scrollbar{display:none}
+.gallery.dragging{cursor:grabbing;scroll-snap-type:none}
+.shot{flex:0 0 auto;width:238px;scroll-snap-align:center;text-align:center}
+.shot .ph{
+  border-radius:26px;overflow:hidden;background:#000;
+  border:1px solid var(--line);
+  box-shadow:0 25px 50px -20px rgba(0,0,0,.8);
+  transition:transform .35s,box-shadow .35s,border-color .35s;
+}
+.shot:hover .ph{transform:translateY(-8px);border-color:rgba(226,59,59,.45);box-shadow:0 30px 60px -20px rgba(226,59,59,.25)}
+.shot figcaption{margin-top:.9rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.gal-btns{display:flex;justify-content:center;gap:.8rem;margin-top:.5rem}
+.gal-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--card);color:#fff;cursor:pointer;font-size:1.15rem;
+  display:flex;align-items:center;justify-content:center;transition:.25s;
+}
+.gal-btn:hover{border-color:var(--red);background:rgba(226,59,59,.15)}
+
+/* ---------- Providers ---------- */
+#providers{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.prov-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.prov-list{display:flex;flex-direction:column;gap:1.15rem;margin:1.8rem 0 2.2rem}
+.prov-item{display:flex;gap:1rem;align-items:flex-start}
+.prov-item .ic{
+  width:44px;height:44px;border-radius:13px;flex-shrink:0;
+  background:rgba(226,59,59,.12);border:1px solid rgba(226,59,59,.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.prov-item .ic svg{width:22px;height:22px;color:var(--red)}
+.prov-item b{display:block;font-size:1.05rem;font-weight:800}
+.prov-item span{color:var(--muted);font-size:.92rem}
+.prov-visual{position:relative;display:flex;justify-content:center;gap:1.2rem}
+.prov-visual .phone{width:min(250px,44vw)}
+.prov-visual .phone:last-child{margin-top:3rem}
+.prov-head{text-align:right;margin:0}
+.prov-head .kicker::after{display:none}
+
+/* ---------- Download CTA ---------- */
+.cta-box{
+  position:relative;border-radius:28px;overflow:hidden;
+  background:linear-gradient(135deg,#1a0e0e,#2a0f0f 45%,#3d1212);
+  border:1px solid rgba(226,59,59,.35);
+  padding:3.8rem 3rem;text-align:center;
+}
+.cta-box > *{position:relative;z-index:2}
+.cta-video{
+  position:absolute;inset:0;z-index:0;
+  width:100%;height:100%;object-fit:cover;object-position:center;
+}
+.cta-box::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(700px 300px at 50% -20%,rgba(226,59,59,.28),transparent 70%),
+    linear-gradient(to top,rgba(11,11,13,.93),rgba(11,11,13,.62) 45%,rgba(26,10,10,.72));
+  pointer-events:none;
+}
+.cta-box h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:900;margin-bottom:.7rem;position:relative}
+.cta-box p{color:#d3b8b6;margin-bottom:2.2rem;position:relative}
+.cta-box .store-badges{justify-content:center;margin-bottom:2.5rem;position:relative}
+.qrs{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;position:relative}
+.qr{background:#fff;border-radius:16px;padding:.7rem}
+.qr img{width:128px;height:128px}
+.qr-label{margin-top:.7rem;font-weight:700;font-size:.88rem;color:#e8d5d3}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:3rem 0 2rem;background:var(--bg2)}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:flex-start;margin-bottom:2.2rem}
+.foot-brand p{color:var(--muted);font-size:.92rem;max-width:22rem;margin-top:.8rem}
+.foot-links{display:flex;gap:3.5rem;flex-wrap:wrap}
+.foot-links h4{font-size:.95rem;font-weight:800;margin-bottom:.9rem;color:#fff}
+.foot-links ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.foot-links a{color:var(--muted);font-size:.9rem;transition:color .25s}
+.foot-links a:hover{color:var(--red)}
+.foot-bottom{
+  border-top:1px solid var(--line);padding-top:1.4rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;
+  color:var(--muted);font-size:.85rem;
+}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .store-badges{justify-content:center}
+  .hero-points{justify-content:center}
+  .hero-visual{min-height:460px;margin-top:1rem}
+  .steps,.features{grid-template-columns:1fr 1fr}
+  .prov-grid{grid-template-columns:1fr}
+  .prov-head{text-align:center}
+  .prov-visual{order:2}
+  .strip-grid{grid-template-columns:1fr 1fr;gap:1.6rem}
+}
+@media(max-width:640px){
+  .nav-links{
+    position:fixed;inset-inline:0;top:62px;
+    background:rgba(11,11,13,.97);backdrop-filter:blur(16px);
+    flex-direction:column;padding:1.6rem 0 2rem;gap:1.3rem;
+    border-bottom:1px solid var(--line);
+    transform:translateY(-130%);transition:transform .35s ease;
+  }
+  .nav-links.open{transform:none}
+  .burger{display:block}
+  .steps,.features{grid-template-columns:1fr}
+  .cta-box{padding:2.6rem 1.4rem}
+  .prov-visual .phone{width:min(210px,42vw)}
+  section{padding:4rem 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand" aria-label="ريكفري بلس">
+      <img src="assets/img/logo_truck_light.png" alt="" aria-hidden="true">
+      <span>ريكفري <span class="b-red">بلس</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#how">كيف يعمل</a>
+      <a href="#features">المزايا</a>
+      <a href="#screens">شاشات التطبيق</a>
+      <a href="#providers">لمقدمي الخدمة</a>
+      <a href="#download" class="btn" style="padding:.55rem 1.4rem">حمّل التطبيق</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <canvas id="hero3d" aria-hidden="true"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span> متوفر الآن في دولة الإمارات</span>
+      <h1>سطحتك في الطريق..<br><span class="grad">ريكفري بلس</span> أسرع طريقة لسحب ونقل مركبتك</h1>
+      <p class="lead">منصة ذكية تربطك بأقرب خدمة ريكفري — طلبات فورية، تتبع مباشر على الخريطة، محادثة داخل التطبيق، وأسعار واضحة بالدرهم قبل بدء المهمة.</p>
+      <div class="store-badges">
+        <a class="store-badge" href="https://apps.apple.com/ae/app/id6756879455" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z"/></svg>
+          <span class="txt"><small>حمّله من</small><strong>App Store</strong></span>
+        </a>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.moharamradwanuae.recoveryplus" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="#00D7FE" d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5Z"/><path fill="#FF3A44" d="M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12Z"/><path fill="#FFD400" d="M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81Z"/><path fill="#00F076" d="M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+          <span class="txt"><small>احصل عليه من</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <div class="hero-points">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> خدمة 24/7</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> تتبع مباشر</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> دفع آمن</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> عربي / English</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="phone back"><img src="assets/img/ar_map.webp" alt="تتبع مباشر على الخريطة" loading="eager"></div>
+      <div class="phone main"><img src="assets/img/ar_home.webp" alt="الشاشة الرئيسية لتطبيق ريكفري بلس" loading="eager"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRIP ================= -->
+<div class="strip">
+  <div class="container strip-grid">
+    <div class="strip-item reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <div><b>24/7</b><small>متاح على مدار الساعة</small></div>
+    </div>
+    <div class="strip-item reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <div><b>تغطية واسعة</b><small>في أنحاء الإمارات</small></div>
+    </div>
+    <div class="strip-item reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><b>دفع آمن 100%</b><small>بطاقات ومحفظة إلكترونية</small></div>
+    </div>
+    <div class="strip-item reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.8 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.8-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <div><b>لغتان</b><small>واجهة عربية وإنجليزية</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HOW ================= -->
+<section id="how">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">كيف يعمل التطبيق؟</span>
+      <h2>ثلاث خطوات.. ومهمتك تمشي</h2>
+      <p>من استلام الطلب حتى تحصيل الأرباح — كل شيء يتم من شاشة واحدة وبضغطات بسيطة.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="num">1</span>
+        <h3>سجّل وفعّل حالة «متصل»</h3>
+        <p>أنشئ حسابك خلال دقائق، أضف بيانات المركبة، ثم فعّل حالة الاتصال لتبدأ باستقبال طلبات الريكفري القريبة منك فورًا.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">2</span>
+        <h3>استلم الطلب وتتبع الموقع</h3>
+        <p>تصلك تفاصيل الطلب كاملة: بيانات العميل، معلومات المركبة، الموقع، والقيمة بالدرهم — مع ملاحة مباشرة حتى نقطة الوصول.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">3</span>
+        <h3>أنهِ المهمة وحصّل أرباحك</h3>
+        <p>عند إتمام المهمة تُضاف الأرباح مباشرة إلى محفظتك داخل التطبيق، مع إمكانية سحبها وتتبع كل معاملاتك بسهولة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">مزايا التطبيق</span>
+      <h2>كل ما تحتاجه لإدارة خدمات الريكفري</h2>
+      <p>صُمّم ريكفري بلس ليجعل يوم العمل أسهل — من أول طلب حتى آخر درهم في المحفظة.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <h3>طلبات فورية</h3>
+        <p>استقبل طلبات السحب والنقل القريبة منك لحظة وصولها، مع إشعارات فورية وتفاصيل واضحة لكل مهمة.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <h3>تتبع مباشر على الخريطة</h3>
+        <p>ملاحة دقيقة حتى موقع العميل مع الوقت المتوقع للوصول ومسار واضح خطوة بخطوة.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.6 8.6 0 0 1-3.6-.8L3 21l2-5.6a8.2 8.2 0 0 1-1-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></div>
+        <h3>محادثة ومكالمات</h3>
+        <p>تواصل مع العميل مباشرة من داخل التطبيق — رسائل نصية وصوتية واتصال بضغطة واحدة.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></div>
+        <h3>محفظة إلكترونية</h3>
+        <p>رصيدك وأرباحك أمامك دائمًا: إجمالي الطلبات، أرباح الشهر، سجل المعاملات، وسحب الأرباح بسهولة.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.6 13.4L11 3H4v7l9.6 10.4a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="6.5" r="1.3"/></svg></div>
+        <h3>أسعار واضحة بالدرهم</h3>
+        <p>قيمة الخدمة معروفة قبل بدء المهمة — بدون مفاجآت، وبشفافية كاملة للطرفين.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.8 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.8-3.8 9s1.3 6.3 3.8 9"/></svg></div>
+        <h3>عربي وإنجليزي</h3>
+        <p>واجهة كاملة باللغتين العربية والإنجليزية — بدّل اللغة في أي وقت من داخل التطبيق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section id="screens">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">من داخل التطبيق</span>
+      <h2>واجهة عصرية.. مصممة للعمل الجاد</h2>
+      <p>تصفح شاشات التطبيق الحقيقية — بسيطة وواضحة وسريعة.</p>
+    </div>
+  </div>
+  <div class="container gallery-wrap reveal">
+    <div class="gallery" id="gallery">
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_home.webp" alt="الشاشة الرئيسية" loading="lazy"></div><figcaption>الرئيسية وإدارة الطلب النشط</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_map.webp" alt="الوصول إلى العميل" loading="lazy"></div><figcaption>تتبع مباشر حتى موقع العميل</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_details.webp" alt="تفاصيل الطلب" loading="lazy"></div><figcaption>تفاصيل الطلب الكاملة</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_orders.webp" alt="الطلبات الحالية" loading="lazy"></div><figcaption>الطلبات الحالية</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_wallet.webp" alt="المحفظة" loading="lazy"></div><figcaption>المحفظة والأرباح</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_chat.webp" alt="المحادثة" loading="lazy"></div><figcaption>محادثة فورية مع العميل</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_done.webp" alt="تم إنهاء المهمة" loading="lazy"></div><figcaption>إنهاء المهمة بنجاح</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_profile.webp" alt="الحساب الشخصي" loading="lazy"></div><figcaption>الحساب الشخصي</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/en_home.webp" alt="English Home Screen" loading="lazy"></div><figcaption>واجهة إنجليزية كاملة</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="assets/img/ar_login.webp" alt="تسجيل الدخول" loading="lazy"></div><figcaption>تسجيل دخول آمن</figcaption></figure>
+    </div>
+    <div class="gal-btns">
+      <button class="gal-btn" id="galPrev" aria-label="السابق">‹</button>
+      <button class="gal-btn" id="galNext" aria-label="التالي">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROVIDERS ================= -->
+<section id="providers">
+  <div class="container prov-grid">
+    <div>
+      <div class="sec-head prov-head reveal">
+        <span class="kicker">لمقدمي الخدمة والسائقين</span>
+        <h2>انضم إلى شبكة ريكفري بلس وزوّد دخلك</h2>
+        <p>حوّل سطحتك إلى مصدر دخل منتظم — طلبات قريبة منك، أرباح واضحة، ومحفظة تتابع كل درهم.</p>
+      </div>
+      <div class="prov-list">
+        <div class="prov-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v20M17 7a4 4 0 0 0-4-2H10a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7h-3a4 4 0 0 1-4-2"/></svg></div>
+          <div><b>أرباح تُضاف فورًا لمحفظتك</b><span>تابع أرباح اليوم والشهر وإجمالي الطلبات، واسحب رصيدك متى شئت.</span></div>
+        </div>
+        <div class="prov-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><b>طلبات قريبة من موقعك</b><span>نرسل لك الطلبات الأقرب إليك لتقليل المسافات وزيادة عدد المهام اليومية.</span></div>
+        </div>
+        <div class="prov-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+          <div><b>تحكم كامل في وقتك</b><span>اتصل أو اقطع الاتصال بضغطة واحدة — أنت من يحدد متى يبدأ يوم العمل ومتى ينتهي.</span></div>
+        </div>
+      </div>
+      <a href="#download" class="btn reveal">سجّل كمقدم خدمة الآن</a>
+    </div>
+    <div class="prov-visual reveal">
+      <div class="phone"><img src="assets/img/ar_wallet.webp" alt="محفظة مقدم الخدمة" loading="lazy"></div>
+      <div class="phone"><img src="assets/img/en_wallet.webp" alt="Provider Wallet in English" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section id="download">
+  <div class="container">
+    <div class="cta-box reveal">
+      <video class="cta-video" autoplay muted loop playsinline preload="metadata"
+             poster="assets/img/cta_poster.jpg" aria-hidden="true">
+        <source src="assets/video/cta_bg.mp4" type="video/mp4">
+      </video>
+      <h2>حمّل ريكفري بلس الآن.. وخلّ الطريق علينا</h2>
+      <p>متوفر مجانًا على متجري App Store و Google Play — امسح الرمز أو اضغط على المتجر المفضل لديك.</p>
+      <div class="store-badges">
+        <a class="store-badge" href="https://apps.apple.com/ae/app/id6756879455" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z"/></svg>
+          <span class="txt"><small>حمّله من</small><strong>App Store</strong></span>
+        </a>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.moharamradwanuae.recoveryplus" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="#00D7FE" d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5Z"/><path fill="#FF3A44" d="M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12Z"/><path fill="#FFD400" d="M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81Z"/><path fill="#00F076" d="M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+          <span class="txt"><small>احصل عليه من</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <div class="qrs">
+        <div>
+          <div class="qr"><img src="assets/img/qr_appstore.png" alt="رمز QR لتحميل التطبيق من App Store" loading="lazy"></div>
+          <div class="qr-label">App Store</div>
+        </div>
+        <div>
+          <div class="qr"><img src="assets/img/qr_googleplay.png" alt="رمز QR لتحميل التطبيق من Google Play" loading="lazy"></div>
+          <div class="qr-label">Google Play</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="brand foot-logo" aria-label="ريكفري بلس">
+          <img src="assets/img/logo_light.png" alt="شعار ريكفري بلس">
+        </a>
+        <p>منصة ذكية لخدمات سحب ونقل المركبات في دولة الإمارات — تربط العملاء بأقرب مقدمي خدمة الريكفري بسرعة وأمان.</p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#how">كيف يعمل</a></li>
+            <li><a href="#features">المزايا</a></li>
+            <li><a href="#screens">شاشات التطبيق</a></li>
+            <li><a href="#providers">لمقدمي الخدمة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>حمّل التطبيق</h4>
+          <ul>
+            <li><a href="https://apps.apple.com/ae/app/id6756879455" target="_blank" rel="noopener">App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.moharamradwanuae.recoveryplus" target="_blank" rel="noopener">Google Play</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Recovery Plus — ريكفري بلس. جميع الحقوق محفوظة.</span>
+      <span>صُنع بـ <span style="color:var(--red)">♥</span> في الإمارات</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ================= Navbar ================= */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), {passive:true});
+nav.classList.toggle('scrolled', scrollY > 30);
+
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ================= Reveal on scroll ================= */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ================= Gallery ================= */
+const gal = document.getElementById('gallery');
+const step = () => gal.querySelector('.shot').offsetWidth + 24;
+document.getElementById('galNext').onclick = () => gal.scrollBy({left:-step(), behavior:'smooth'});
+document.getElementById('galPrev').onclick = () => gal.scrollBy({left: step(), behavior:'smooth'});
+let dragging=false,startX=0,startScroll=0;
+gal.addEventListener('pointerdown', e => {dragging=true;startX=e.clientX;startScroll=gal.scrollLeft;gal.classList.add('dragging');gal.setPointerCapture(e.pointerId);});
+gal.addEventListener('pointermove', e => {if(!dragging)return;gal.scrollLeft = startScroll - (e.clientX - startX);});
+['pointerup','pointercancel'].forEach(ev => gal.addEventListener(ev, () => {dragging=false;gal.classList.remove('dragging');}));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ================= CTA background video ================= */
+const ctaVid = document.querySelector('.cta-video');
+if (ctaVid){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){
+    ctaVid.removeAttribute('autoplay');
+    ctaVid.pause();
+  } else {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) ctaVid.play().catch(()=>{});
+      else ctaVid.pause();
+    }), {threshold:.1}).observe(ctaVid);
+  }
+}
+
+/* ================= 3D Hero (Three.js) ================= */
+(function(){
+  const canvas = document.getElementById('hero3d');
+  if (!window.THREE || !canvas) return;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  } catch(e){ canvas.remove(); return; }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0b0b0d, 0.026);
+
+  const camera = new THREE.PerspectiveCamera(60, 2, 0.1, 300);
+  camera.position.set(0, 6.5, 26);
+  camera.lookAt(0, 3.5, -20);
+
+  /* --- wireframe terrain with flat road corridor --- */
+  const W = 240, D = 160, SX = 96, SZ = 64;
+  const geo = new THREE.PlaneGeometry(W, D, SX, SZ);
+  geo.rotateX(-Math.PI/2);
+  const pos = geo.attributes.position;
+  const base = new Float32Array(pos.array); // keep originals
+  function noise(x, z){
+    return Math.sin(x*0.10)*Math.cos(z*0.14)*2.2
+         + Math.sin(x*0.045 + 1.7)*Math.sin(z*0.06)*3.4
+         + Math.cos(x*0.24)*Math.sin(z*0.31)*0.7;
+  }
+  function deform(t){
+    for(let i=0;i<pos.count;i++){
+      const x = base[i*3], z = base[i*3+2];
+      const road = Math.min(1, Math.max(0,(Math.abs(x)-7)/16)); // flat |x|<7
+      pos.array[i*3+1] = noise(x, z + t) * road * (0.4 + 0.6*Math.min(1,Math.abs(x)/40));
+    }
+    pos.needsUpdate = true;
+  }
+  deform(0);
+  const terrain = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+    color:0xe23b3b, wireframe:true, transparent:true, opacity:0.20
+  }));
+  terrain.position.z = -50;
+  scene.add(terrain);
+
+  /* --- road edge lines --- */
+  function edgeLine(x, color, op){
+    const pts = [new THREE.Vector3(x,0.05,30), new THREE.Vector3(x,0.05,-130)];
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    return new THREE.Line(g, new THREE.LineBasicMaterial({color, transparent:true, opacity:op}));
+  }
+  scene.add(edgeLine(-7, 0xffffff, .5), edgeLine(7, 0xffffff, .5));
+  scene.add(edgeLine(-6.4, 0xe23b3b, .8), edgeLine(6.4, 0xe23b3b, .8));
+
+  /* --- moving center dashes --- */
+  const dashes = [];
+  const dashGeo = new THREE.PlaneGeometry(0.35, 4.5);
+  dashGeo.rotateX(-Math.PI/2);
+  const dashMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.55});
+  for(let i=0;i<12;i++){
+    const d = new THREE.Mesh(dashGeo, dashMat);
+    d.position.set(0, 0.06, -130 + i*13);
+    scene.add(d); dashes.push(d);
+  }
+
+  /* --- floating particles --- */
+  const P = 380, parr = new Float32Array(P*3);
+  for(let i=0;i<P;i++){
+    parr[i*3]   = (Math.random()-0.5)*180;
+    parr[i*3+1] = Math.random()*40;
+    parr[i*3+2] = -Math.random()*150 + 15;
+  }
+  const pgeo = new THREE.BufferGeometry();
+  pgeo.setAttribute('position', new THREE.BufferAttribute(parr, 3));
+  const pc = document.createElement('canvas'); pc.width = pc.height = 64;
+  const pctx = pc.getContext('2d');
+  const pg = pctx.createRadialGradient(32,32,2,32,32,30);
+  pg.addColorStop(0,'rgba(255,255,255,1)');
+  pg.addColorStop(.35,'rgba(255,138,128,.9)');
+  pg.addColorStop(1,'rgba(255,138,128,0)');
+  pctx.fillStyle = pg; pctx.fillRect(0,0,64,64);
+  const particles = new THREE.Points(pgeo, new THREE.PointsMaterial({
+    map:new THREE.CanvasTexture(pc), size:0.9, transparent:true, opacity:0.75,
+    sizeAttenuation:true, depthWrite:false, blending:THREE.AdditiveBlending
+  }));
+  scene.add(particles);
+
+  /* --- horizon glow sprite --- */
+  const gc = document.createElement('canvas'); gc.width = gc.height = 256;
+  const gctx = gc.getContext('2d');
+  const grad = gctx.createRadialGradient(128,128,10,128,128,128);
+  grad.addColorStop(0,'rgba(226,59,59,.85)');
+  grad.addColorStop(.4,'rgba(226,59,59,.25)');
+  grad.addColorStop(1,'rgba(226,59,59,0)');
+  gctx.fillStyle = grad; gctx.fillRect(0,0,256,256);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map:new THREE.CanvasTexture(gc), blending:THREE.AdditiveBlending, depthWrite:false, transparent:true
+  }));
+  glow.scale.set(90,45,1);
+  glow.position.set(0, 8, -120);
+  scene.add(glow);
+
+  /* --- mouse parallax --- */
+  let mx=0, my=0, tx=0, ty=0;
+  addEventListener('pointermove', e => {
+    mx = (e.clientX / innerWidth - 0.5) * 2;
+    my = (e.clientY / innerHeight - 0.5) * 2;
+  }, {passive:true});
+
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== w || canvas.height !== h){
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+      renderer.setSize(w, h, false);
+      camera.aspect = w/h;
+      camera.updateProjectionMatrix();
+    }
+  }
+
+  let t = 0, running = true;
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if(running) requestAnimationFrame(tick); });
+
+  function tick(){
+    if (!running) return;
+    resize();
+    t += 0.12;
+    deform(t);
+    dashes.forEach(d => { d.position.z += 0.55; if (d.position.z > 30) d.position.z -= 160; });
+    const pp = pgeo.attributes.position;
+    for(let i=0;i<P;i++){
+      pp.array[i*3+1] += 0.015;
+      if (pp.array[i*3+1] > 42) pp.array[i*3+1] = 0;
+    }
+    pp.needsUpdate = true;
+    tx += (mx*2.2 - tx)*0.04;
+    ty += (-my*1.2 - ty)*0.04;
+    camera.position.x = tx;
+    camera.position.y = 6.5 + ty;
+    camera.lookAt(0, 3.5, -20);
+    renderer.render(scene, camera);
+    if (!reduced) requestAnimationFrame(tick);
+  }
+  resize();
+  if (reduced){ deform(0); renderer.render(scene, camera); }
+  else requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
