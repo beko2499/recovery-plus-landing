@@ -350,6 +350,17 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;background:var(--bg2
 </style>
 </head>
 <body>
+<script>
+/* retry images that fail to load (flaky connections / free-tier cold starts) */
+addEventListener('error', function(e){
+  var img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  var tries = +(img.dataset.retry || 0);
+  if (tries >= 3) return;
+  img.dataset.retry = tries + 1;
+  setTimeout(function(){ img.src = img.src.split('?')[0] + '?r=' + (tries + 1); }, 900 * (tries + 1));
+}, true);
+</script>
 
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
