@@ -42,7 +42,7 @@
   --radius:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{
   font-family:'Cairo',system-ui,sans-serif;
   background:var(--bg);
@@ -338,10 +338,98 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;background:var(--bg2
   }
   .nav-links.open{transform:none}
   .burger{display:block}
-  .steps,.features{grid-template-columns:1fr}
-  .cta-box{padding:2.6rem 1.4rem}
-  .prov-visual .phone{width:min(210px,42vw)}
-  section{padding:4rem 0}
+  .nav-inner{padding:.7rem 0}
+  .brand img{height:28px}
+  .brand{font-size:1.05rem}
+
+  /* --- global rhythm --- */
+  section{padding:3.2rem 0}
+  .sec-head{margin-bottom:2.2rem}
+  .sec-head h2{font-size:1.45rem}
+  .sec-head p{font-size:.92rem}
+  .sec-head .kicker{font-size:.8rem}
+
+  /* --- hero --- */
+  .hero{padding:6.8rem 0 3.2rem}
+  .hero h1{font-size:clamp(1.7rem,7.2vw,2.2rem);line-height:1.5;margin-bottom:1rem}
+  .hero p.lead{font-size:.97rem;margin-bottom:1.7rem}
+  .badge{font-size:.78rem;margin-bottom:1.1rem}
+  .store-badges{gap:.7rem;margin-bottom:1.8rem}
+  .store-badge{min-width:0;padding:.5rem 1rem;border-radius:12px}
+  .store-badge svg{width:24px;height:24px}
+  .store-badge .txt strong{font-size:.92rem}
+  .store-badge .txt small{font-size:.62rem}
+  .hero-points{gap:.6rem 1.1rem;font-size:.82rem}
+  .hero-visual{min-height:390px}
+  .phone.main{width:min(230px,58vw)}
+  .phone.back{width:min(190px,46vw)}
+
+  /* --- strip --- */
+  .strip-grid{grid-template-columns:1fr 1fr;gap:1.2rem .5rem;padding:1.4rem 0}
+  .strip-item{flex-direction:column;gap:.35rem}
+  .strip-item svg{width:24px;height:24px}
+  .strip-item b{font-size:.95rem}
+  .strip-item small{font-size:.74rem}
+
+  /* --- steps: compact cards --- */
+  .steps{grid-template-columns:1fr;gap:1rem}
+  .step{padding:1.15rem 1.15rem 1.05rem}
+  .step .num{position:static;width:2rem;height:2rem;font-size:.92rem;border-radius:10px;margin-bottom:.55rem}
+  .step h3{margin:0 0 .3rem;font-size:1.05rem}
+  .step p{font-size:.88rem;line-height:1.65}
+
+  /* --- features: icon + title in one row --- */
+  .features{grid-template-columns:1fr;gap:1rem}
+  .feature{
+    display:grid;grid-template-columns:auto 1fr;align-items:center;
+    gap:.25rem .85rem;padding:1.1rem 1.1rem 1rem;
+  }
+  .feature .icon{width:42px;height:42px;border-radius:12px;margin:0}
+  .feature .icon svg{width:21px;height:21px}
+  .feature h3{margin:0;font-size:1rem}
+  .feature p{grid-column:1 / -1;font-size:.87rem;line-height:1.65;margin-top:.35rem}
+
+  /* --- gallery --- */
+  .gallery{gap:1rem;padding:.8rem .3rem 1.2rem}
+  .shot{width:198px}
+  .shot figcaption{font-size:.83rem;margin-top:.6rem}
+  .gal-btn{width:40px;height:40px}
+
+  /* --- providers --- */
+  .prov-grid{gap:2.2rem}
+  .prov-list{gap:.85rem;margin:1.3rem 0 1.6rem}
+  .prov-item .ic{width:38px;height:38px;border-radius:11px}
+  .prov-item .ic svg{width:19px;height:19px}
+  .prov-item b{font-size:.95rem}
+  .prov-item span{font-size:.85rem}
+  .prov-visual{gap:.8rem}
+  .prov-visual .phone{width:min(180px,42vw)}
+  .prov-visual .phone:last-child{margin-top:2rem}
+
+  /* --- download CTA --- */
+  .cta-box{padding:2.2rem 1.15rem;border-radius:20px}
+  .cta-box::before{
+    background:
+      radial-gradient(700px 300px at 50% -20%,rgba(226,59,59,.22),transparent 70%),
+      linear-gradient(to top,rgba(11,11,13,.95),rgba(11,11,13,.80) 45%,rgba(26,10,10,.86));
+  }
+  .cta-box h2{font-size:1.35rem}
+  .cta-box p{font-size:.9rem;margin-bottom:1.6rem}
+  .cta-box .store-badges{margin-bottom:1.8rem}
+  .qrs{gap:1.1rem}
+  .qr{padding:.5rem;border-radius:12px}
+  .qr img{width:98px;height:98px}
+  .qr-label{font-size:.78rem;margin-top:.45rem}
+
+  /* --- footer --- */
+  footer{padding:2.4rem 0 1.6rem}
+  .foot-grid{flex-direction:column;align-items:center;text-align:center;gap:1.7rem;margin-bottom:1.7rem}
+  .foot-brand{display:flex;flex-direction:column;align-items:center}
+  .foot-brand p{font-size:.86rem}
+  .foot-logo img{height:80px}
+  .foot-links{gap:2.4rem;justify-content:center}
+  .foot-links h4{margin-bottom:.6rem}
+  .foot-bottom{justify-content:center;text-align:center;font-size:.78rem;gap:.4rem}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
