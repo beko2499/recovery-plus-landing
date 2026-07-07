@@ -225,31 +225,52 @@ section{padding:5.5rem 0}
 .feature h3{font-size:1.12rem;font-weight:800;margin-bottom:.4rem}
 .feature p{color:var(--muted);font-size:.93rem}
 
-/* ---------- Gallery ---------- */
-.gallery-wrap{position:relative}
-.gallery{
-  display:flex;gap:1.5rem;overflow-x:auto;padding:1.2rem .4rem 1.8rem;
-  scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;
+/* ---------- Fan Carousel ---------- */
+.fan-wrap{position:relative}
+.fan-stage{
+  position:relative;height:38rem;max-height:70vh;
+  display:flex;justify-content:center;align-items:center;
 }
-.gallery::-webkit-scrollbar{display:none}
-.gallery.dragging{cursor:grabbing;scroll-snap-type:none}
-.shot{flex:0 0 auto;width:238px;scroll-snap-align:center;text-align:center}
-.shot .ph{
-  filter:drop-shadow(0 20px 28px rgba(0,0,0,.55));
-  transition:transform .35s,filter .35s;
+.fan-card{
+  position:absolute;left:50%;top:50%;
+  width:16.5rem;height:29rem;
+  margin-left:-8.25rem;margin-top:-14.5rem;
+  opacity:0;will-change:transform;
 }
-.shot:hover .ph{
-  transform:translateY(-8px);
-  filter:drop-shadow(0 26px 36px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(226,59,59,.3));
+.fan-card img{
+  width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 24px 40px rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(226,59,59,.14));
 }
-.shot figcaption{margin-top:.9rem;font-weight:700;font-size:.92rem;color:var(--muted)}
-.gal-btns{display:flex;justify-content:center;gap:.8rem;margin-top:.5rem}
+.fan-caption{
+  text-align:center;font-weight:700;font-size:.95rem;color:var(--muted);
+  min-height:1.9em;margin-top:.5rem;transition:opacity .25s;
+}
+.fan-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.9rem;direction:ltr}
+.fan-dots{display:flex;align-items:center;gap:.5rem}
+.fan-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);transition:background .3s,transform .3s,box-shadow .3s}
+.fan-dot.active{background:var(--red);transform:scale(1.35);box-shadow:0 0 10px var(--red-glow)}
 .gal-btn{
   width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
   background:var(--card);color:#fff;cursor:pointer;font-size:1.15rem;
   display:flex;align-items:center;justify-content:center;transition:.25s;
 }
 .gal-btn:hover{border-color:var(--red);background:rgba(226,59,59,.15)}
+@media(max-width:1024px){
+  .fan-stage{height:34rem}
+  .fan-card{width:14.5rem;height:25.5rem;margin-left:-7.25rem;margin-top:-12.75rem}
+}
+@media(max-width:768px){
+  .fan-stage{height:28rem}
+  .fan-card{width:12rem;height:21rem;margin-left:-6rem;margin-top:-10.5rem}
+}
+@media(max-width:640px){
+  .fan-stage{height:26rem}
+  .fan-card{width:11rem;height:19.5rem;margin-left:-5.5rem;margin-top:-9.75rem}
+}
+@media(max-width:480px){
+  .fan-stage{height:22rem}
+  .fan-card{width:9.5rem;height:16.5rem;margin-left:-4.75rem;margin-top:-8.25rem}
+}
 
 /* ---------- Providers ---------- */
 #providers{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
@@ -390,11 +411,10 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;background:var(--bg2
   .feature h3{margin:0;font-size:1rem}
   .feature p{grid-column:1 / -1;font-size:.87rem;line-height:1.65;margin-top:.35rem}
 
-  /* --- gallery --- */
-  .gallery{gap:1rem;padding:.8rem .3rem 1.2rem}
-  .shot{width:198px}
-  .shot figcaption{font-size:.83rem;margin-top:.6rem}
+  /* --- fan carousel --- */
+  .fan-caption{font-size:.85rem}
   .gal-btn{width:40px;height:40px}
+  .fan-dot{width:6px;height:6px}
 
   /* --- providers --- */
   .prov-grid{gap:2.2rem}
@@ -606,22 +626,24 @@ addEventListener('error', function(e){
       <p>تصفح شاشات التطبيق الحقيقية — بسيطة وواضحة وسريعة.</p>
     </div>
   </div>
-  <div class="container gallery-wrap reveal">
-    <div class="gallery" id="gallery">
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_home.webp" alt="الشاشة الرئيسية" loading="lazy"></div><figcaption>الرئيسية وإدارة الطلب النشط</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_map.webp" alt="الوصول إلى العميل" loading="lazy"></div><figcaption>تتبع مباشر حتى موقع العميل</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_details.webp" alt="تفاصيل الطلب" loading="lazy"></div><figcaption>تفاصيل الطلب الكاملة</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_orders.webp" alt="الطلبات الحالية" loading="lazy"></div><figcaption>الطلبات الحالية</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_wallet.webp" alt="المحفظة" loading="lazy"></div><figcaption>المحفظة والأرباح</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_chat.webp" alt="المحادثة" loading="lazy"></div><figcaption>محادثة فورية مع العميل</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_done.webp" alt="تم إنهاء المهمة" loading="lazy"></div><figcaption>إنهاء المهمة بنجاح</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_profile.webp" alt="الحساب الشخصي" loading="lazy"></div><figcaption>الحساب الشخصي</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/en_home.webp" alt="English Home Screen" loading="lazy"></div><figcaption>واجهة إنجليزية كاملة</figcaption></figure>
-      <figure class="shot"><div class="ph"><img src="assets/img/ar_login.webp" alt="تسجيل الدخول" loading="lazy"></div><figcaption>تسجيل دخول آمن</figcaption></figure>
+  <div class="container fan-wrap reveal">
+    <div class="fan-stage" id="fanStage">
+      <div class="fan-card" data-caption="تسجيل دخول آمن"><img src="assets/img/ar_login.webp" alt="تسجيل الدخول" loading="lazy"></div>
+      <div class="fan-card" data-caption="محادثة فورية مع العميل"><img src="assets/img/ar_chat.webp" alt="المحادثة" loading="lazy"></div>
+      <div class="fan-card" data-caption="تتبع مباشر حتى موقع العميل"><img src="assets/img/ar_map.webp" alt="الوصول إلى العميل" loading="lazy"></div>
+      <div class="fan-card" data-caption="الرئيسية وإدارة الطلب النشط"><img src="assets/img/ar_home.webp" alt="الشاشة الرئيسية" loading="lazy"></div>
+      <div class="fan-card" data-caption="تفاصيل الطلب الكاملة"><img src="assets/img/ar_details.webp" alt="تفاصيل الطلب" loading="lazy"></div>
+      <div class="fan-card" data-caption="المحفظة والأرباح"><img src="assets/img/ar_wallet.webp" alt="المحفظة" loading="lazy"></div>
+      <div class="fan-card" data-caption="الطلبات الحالية"><img src="assets/img/ar_orders.webp" alt="الطلبات الحالية" loading="lazy"></div>
+      <div class="fan-card" data-caption="إنهاء المهمة بنجاح"><img src="assets/img/ar_done.webp" alt="تم إنهاء المهمة" loading="lazy"></div>
+      <div class="fan-card" data-caption="الحساب الشخصي"><img src="assets/img/ar_profile.webp" alt="الحساب الشخصي" loading="lazy"></div>
+      <div class="fan-card" data-caption="واجهة إنجليزية كاملة"><img src="assets/img/en_home.webp" alt="English Home Screen" loading="lazy"></div>
     </div>
-    <div class="gal-btns">
-      <button class="gal-btn" id="galPrev" aria-label="السابق">‹</button>
-      <button class="gal-btn" id="galNext" aria-label="التالي">›</button>
+    <div class="fan-caption" id="fanCaption"></div>
+    <div class="fan-nav">
+      <button class="gal-btn" id="fanPrev" aria-label="السابق">‹</button>
+      <div class="fan-dots" id="fanDots"></div>
+      <button class="gal-btn" id="fanNext" aria-label="التالي">›</button>
     </div>
   </div>
 </section>
@@ -729,6 +751,7 @@ addEventListener('error', function(e){
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 /* ================= Navbar ================= */
 const nav = document.getElementById('nav');
@@ -746,15 +769,238 @@ const io = new IntersectionObserver(entries => {
 }, {threshold:.15});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ================= Gallery ================= */
-const gal = document.getElementById('gallery');
-const step = () => gal.querySelector('.shot').offsetWidth + 24;
-document.getElementById('galNext').onclick = () => gal.scrollBy({left:-step(), behavior:'smooth'});
-document.getElementById('galPrev').onclick = () => gal.scrollBy({left: step(), behavior:'smooth'});
-let dragging=false,startX=0,startScroll=0;
-gal.addEventListener('pointerdown', e => {dragging=true;startX=e.clientX;startScroll=gal.scrollLeft;gal.classList.add('dragging');gal.setPointerCapture(e.pointerId);});
-gal.addEventListener('pointermove', e => {if(!dragging)return;gal.scrollLeft = startScroll - (e.clientX - startX);});
-['pointerup','pointercancel'].forEach(ev => gal.addEventListener(ev, () => {dragging=false;gal.classList.remove('dragging');}));
+/* ================= Fan Carousel (GSAP) ================= */
+(function(){
+  const stage = document.getElementById('fanStage');
+  if (!stage || !window.gsap) return;
+  const cards = Array.from(stage.querySelectorAll('.fan-card'));
+  const total = cards.length;
+  if (!total) return;
+
+  const MAX_VISIBLE = 7, HALF = 3;
+  const needsPagination = total > MAX_VISIBLE;
+  const slotCount = needsPagination ? MAX_VISIBLE : total;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D = reduced ? 0 : 1; /* duration multiplier */
+
+  const FAN_POSITIONS = [
+    { rot:-21, scale:0.7756, x:-30, y:7.3, zIndex:1 },
+    { rot:-14, scale:0.8498, x:-22, y:4.0, zIndex:2 },
+    { rot:-7,  scale:0.9346, x:-11, y:1.3, zIndex:3 },
+    { rot:0,   scale:1.0,    x:0,   y:0.0, zIndex:10 },
+    { rot:7,   scale:0.9346, x:11,  y:1.3, zIndex:3 },
+    { rot:14,  scale:0.8498, x:22,  y:4.0, zIndex:2 },
+    { rot:21,  scale:0.7756, x:30,  y:7.3, zIndex:1 },
+  ];
+
+  function getResponsiveMultiplier(w){
+    if (w < 480) return 0.28;
+    if (w < 640) return 0.38;
+    if (w < 768) return 0.5;
+    if (w < 1024) return 0.75;
+    return 1.0;
+  }
+  /* scales y-offsets when the viewport is too short for the ideal stage height */
+  function getHeightMultiplier(w){
+    let ideal;
+    if (w < 480) ideal = 22*16;
+    else if (w < 640) ideal = 26*16;
+    else if (w < 768) ideal = 28*16;
+    else if (w < 1024) ideal = 34*16;
+    else ideal = 38*16;
+    const available = innerHeight * 0.7;
+    return available >= ideal ? 1 : available / ideal;
+  }
+  function getSlotConfig(slot){
+    if (slotCount >= MAX_VISIBLE) return FAN_POSITIONS[slot];
+    const center = slotCount >> 1;
+    const distance = slotCount > 1 ? (slot - center) / center : 0;
+    const a = Math.abs(distance);
+    return { rot:distance*21, scale:1 - 0.2244*a*a, x:distance*30, y:a*a*7.3, zIndex:10 - Math.abs(slot - center) };
+  }
+
+  let centerIndex = needsPagination ? HALF : total >> 1;
+  let isAnimating = false, hasEntered = false, direction = null;
+  let prevVisible = new Set();
+  let hoverCleanup = null;
+
+  function getVisibleMap(center){
+    const map = new Map();
+    if (!needsPagination){ cards.forEach((_, i) => map.set(i, i)); return map; }
+    for (let slot = 0; slot < MAX_VISIBLE; slot++){
+      map.set(((center + slot - HALF) % total + total) % total, slot);
+    }
+    return map;
+  }
+
+  /* --- caption + dots --- */
+  const captionEl = document.getElementById('fanCaption');
+  const dotsEl = document.getElementById('fanDots');
+  const dots = cards.map(() => {
+    const d = document.createElement('span');
+    d.className = 'fan-dot';
+    dotsEl.appendChild(d);
+    return d;
+  });
+  function updateUI(){
+    dots.forEach((d, i) => d.classList.toggle('active', i === centerIndex));
+    if (captionEl){
+      captionEl.style.opacity = 0;
+      setTimeout(() => {
+        captionEl.textContent = cards[centerIndex].dataset.caption || '';
+        captionEl.style.opacity = 1;
+      }, reduced ? 0 : 180);
+    }
+  }
+
+  function layout(){
+    const visibleMap = getVisibleMap(centerIndex);
+    const previouslyVisible = prevVisible;
+    const isFirstMount = !hasEntered;
+    const mult = getResponsiveMultiplier(innerWidth);
+    const hMult = getHeightMultiplier(innerWidth);
+
+    if (isFirstMount) isAnimating = true;
+
+    let completed = 0;
+    const visibleCount = visibleMap.size;
+    const onCardDone = () => {
+      if (++completed >= visibleCount){
+        isAnimating = false;
+        if (isFirstMount) hasEntered = true;
+      }
+    };
+
+    cards.forEach((card, i) => {
+      const slot = visibleMap.get(i);
+      const wasVisible = previouslyVisible.has(i);
+
+      if (slot !== undefined){
+        const c = getSlotConfig(slot);
+        const target = { x:(c.x*mult)+'rem', y:(c.y*hMult)+'rem', rotation:c.rot, scale:c.scale, opacity:1, zIndex:c.zIndex };
+        if (isFirstMount){
+          gsap.set(card, { x:0, y:(12*hMult)+'rem', rotation:0, scale:0.5, opacity:0 });
+          gsap.to(card, Object.assign({}, target, { duration:1.2*D, ease:'elastic.out(1.05,.78)', delay:(0.2 + slot*0.06)*D, onComplete:onCardDone }));
+        } else if (!wasVisible){
+          const enterX = direction === 'right' ? 40 : -40;
+          gsap.set(card, { x:enterX+'rem', y:(c.y*hMult)+'rem', rotation:direction === 'right' ? 30 : -30, scale:0.5, opacity:0 });
+          gsap.to(card, Object.assign({}, target, { duration:0.6*D, ease:'power2.out', onComplete:onCardDone }));
+        } else {
+          gsap.to(card, Object.assign({}, target, { duration:0.5*D, ease:'power2.out', onComplete:onCardDone }));
+        }
+      } else if (wasVisible){
+        const exitX = direction === 'right' ? -40 : 40;
+        gsap.to(card, { x:exitX+'rem', opacity:0, scale:0.5, rotation:direction === 'right' ? -30 : 30, duration:0.4*D, ease:'power2.in', zIndex:0 });
+      } else if (isFirstMount){
+        gsap.set(card, { opacity:0, scale:0.3, x:0, y:0, zIndex:0 });
+      }
+    });
+
+    prevVisible = new Set(visibleMap.keys());
+    bindHover(visibleMap);
+    updateUI();
+  }
+
+  /* --- hover push interaction --- */
+  function bindHover(visibleMap){
+    if (hoverCleanup) hoverCleanup();
+
+    const entries = [];
+    cards.forEach((el, i) => {
+      const slot = visibleMap.get(i);
+      if (slot !== undefined) entries.push({ el, slot });
+    });
+    entries.sort((a, b) => a.slot - b.slot);
+
+    let activeSlot = null, leaveTimer = null;
+    const centerSlot = entries.length >> 1;
+
+    function updateHoverLayout(hoveredSlot){
+      const mult = getResponsiveMultiplier(innerWidth);
+      const hM = getHeightMultiplier(innerWidth);
+      entries.forEach(({ el, slot }) => {
+        const base = getSlotConfig(slot);
+        let tx = base.x*mult, ty = base.y*hM, tr = base.rot, ts = base.scale, delay = 0;
+
+        if (hoveredSlot !== null){
+          const dist = Math.abs(slot - hoveredSlot);
+          delay = dist*0.02;
+          if (slot === hoveredSlot){
+            ty -= 2.5*hM;
+            ts *= 1.08;
+          } else {
+            const normalized = centerSlot > 0 ? (slot - centerSlot)/centerSlot : 0;
+            const push = 8*(1 - Math.abs(normalized))*(1 + 0.2*Math.max(0, 3 - dist));
+            if (slot < hoveredSlot){ tx -= push*mult; tr -= 3/(dist + 1); }
+            else { tx += push*mult; tr += 3/(dist + 1); }
+            if (slot === entries.length - 1 && hoveredSlot < centerSlot) ty -= 1*hM;
+            if (slot === 0 && hoveredSlot > centerSlot) ty -= 1*hM;
+          }
+        } else {
+          delay = Math.abs(slot - centerSlot)*0.02;
+        }
+
+        gsap.to(el, { x:tx+'rem', y:ty+'rem', rotation:tr, scale:ts, duration:0.5*D, delay:delay*D, ease:'elastic.out(1,.75)', overwrite:'auto' });
+        gsap.set(el, { zIndex:base.zIndex });
+      });
+    }
+
+    const handlers = entries.map(({ el, slot }) => {
+      const h = () => {
+        if (isAnimating) return;
+        if (leaveTimer){ clearTimeout(leaveTimer); leaveTimer = null; }
+        if (activeSlot !== slot){ activeSlot = slot; updateHoverLayout(slot); }
+      };
+      el.addEventListener('mouseenter', h);
+      return { el, h };
+    });
+
+    const onLeave = () => {
+      if (isAnimating) return;
+      if (leaveTimer) clearTimeout(leaveTimer);
+      leaveTimer = setTimeout(() => { activeSlot = null; updateHoverLayout(null); }, 50);
+    };
+    stage.addEventListener('mouseleave', onLeave);
+
+    const onResize = () => { if (!isAnimating) updateHoverLayout(activeSlot); };
+    addEventListener('resize', onResize);
+
+    hoverCleanup = () => {
+      handlers.forEach(({ el, h }) => el.removeEventListener('mouseenter', h));
+      stage.removeEventListener('mouseleave', onLeave);
+      removeEventListener('resize', onResize);
+      if (leaveTimer) clearTimeout(leaveTimer);
+    };
+  }
+
+  function cycle(dir){
+    if (isAnimating || !needsPagination) return;
+    isAnimating = true;
+    direction = dir;
+    centerIndex = dir === 'right' ? (centerIndex + 1) % total : (centerIndex - 1 + total) % total;
+    layout();
+  }
+
+  document.getElementById('fanPrev').addEventListener('click', () => cycle('left'));
+  document.getElementById('fanNext').addEventListener('click', () => cycle('right'));
+
+  /* swipe support on touch */
+  let touchX = null;
+  stage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) cycle(dx < 0 ? 'right' : 'left');
+  }, {passive:true});
+
+  /* run entry animation when the section scrolls into view */
+  new IntersectionObserver((es, obs) => {
+    es.forEach(e => {
+      if (e.isIntersecting){ obs.disconnect(); layout(); }
+    });
+  }, {threshold:.25}).observe(stage);
+})();
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
